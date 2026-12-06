@@ -9,7 +9,8 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/hmac_and_mac_study
+- **[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)** (손으로 푼 값을 코드로 확인)
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`, 노트북 `practice.ipynb`): https://github.com/JimProKing/hmac_and_mac_study
 - 책: 《리얼월드 암호학》 3장 메시지 인증 코드
 - 소요 시간: 약 60분
 
@@ -82,6 +83,24 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 ![공정 2-10: MAC이 막는 것과 못 막는 것](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-10.png)
 
 > **왜:** 재전송은 MAC이 못 막는다. 메시지 안에 카운터나 시각을 넣어야 한다(DAY 03의 확인 문제).
+
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 장난감 해시 TH8 정의
+- 1. 순진한 MAC: 해시(키 ‖ 메시지) (공정 2-1, 2-2)
+- 2. 길이 확장 공격 (공정 2-3 ~ 2-5)
+- 3. HMAC (공정 2-6 ~ 2-8)
+- 4. 같은 공격을 HMAC에 (공정 2-9, 2-10)
+- 5. 8비트 키의 한계
+- 6. 진짜와 비교: HMAC-SHA256
+- 7. 직접 해 보기
 
 ## 장난감과 진짜의 차이
 
@@ -211,4 +230,5 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB)
-- 실습지와 설명서 원본: https://github.com/JimProKing/hmac_and_mac_study
+- 검산 노트북: [Colab에서 실행](https://colab.research.google.com/github/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)
+- 실습지, 설명서, 노트북 원본: https://github.com/JimProKing/hmac_and_mac_study

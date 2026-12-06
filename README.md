@@ -4,6 +4,8 @@
 
 **[▶ 브라우저에서 실습지 바로 열기](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB)** — 설치 없이 빈칸에 입력하면 바로 채점된다.
 
+**[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)** — 손으로 푼 값을 Python으로 확인하고 값을 바꿔 실험한다.
+
 아래는 그 실습지를 위에서부터 차례로 자른 것이다. 공정마다 접힌 체크포인트에 정답이 있다. 숫자는 손으로 계산할 수 있게 8비트 또는 두 자리 수로 줄였다. 실제 보안에 쓸 수 없는 학습용 장난감이다.
 
 - 책: 《리얼월드 암호학》 3장 메시지 인증 코드
@@ -209,6 +211,24 @@
 
 > **왜:** 재전송은 MAC이 못 막는다. 메시지 안에 카운터나 시각을 넣어야 한다(DAY 03의 확인 문제).
 
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/hmac_and_mac_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 장난감 해시 TH8 정의
+- 1. 순진한 MAC: 해시(키 ‖ 메시지) (공정 2-1, 2-2)
+- 2. 길이 확장 공격 (공정 2-3 ~ 2-5)
+- 3. HMAC (공정 2-6 ~ 2-8)
+- 4. 같은 공격을 HMAC에 (공정 2-9, 2-10)
+- 5. 8비트 키의 한계
+- 6. 진짜와 비교: HMAC-SHA256
+- 7. 직접 해 보기
+
 ## 장난감과 진짜의 차이
 
 | | 이 실습 (장난감) | 실제 | 같은 점 |
@@ -234,6 +254,7 @@
 |---|---|
 | [브라우저 실습지](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB) | 빈칸에 입력하면 바로 채점되는 온라인 실습지 |
 | [`worksheet.html`](worksheet.html) | 같은 실습지의 원본. 내려받아 브라우저로 열면 A4로 인쇄할 수 있다 |
+| [`practice.ipynb`](practice.ipynb) | 검산·실험용 주피터 노트북. 실행 결과 포함 |
 | [`guide.md`](guide.md) | 글로 된 설명서. 공정별 할 일, 체크포인트, 안 맞을 때 조치, 해설 |
 | [`blog.md`](blog.md) | 블로그 게시용 본문 |
 | `img/` | 이 문서와 블로그 글에 쓰는 실습지 그림 |
