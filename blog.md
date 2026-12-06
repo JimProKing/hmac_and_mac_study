@@ -9,17 +9,17 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/02_hmac_and_mac
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/hmac_and_mac_study
 - 책: 《리얼월드 암호학》 3장 메시지 인증 코드
 - 소요 시간: 약 60분
 
-![MAC과 HMAC 실습지 표제](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/title.png)
+![MAC과 HMAC 실습지 표제](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/title.png)
 
 ## 커닝 페이퍼
 
 계산하는 내내 펴 두는 표다. 실습지 맨 위에 있다.
 
-![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/cheatsheet.png)
+![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/cheatsheet.png)
 
 ## Part A. 순진한 MAC: 해시(키 ‖ 메시지)
 
@@ -27,11 +27,11 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 
 ### 2-1. 재료를 늘어놓는다 `[직접 조작]`
 
-![공정 2-1: 재료를 늘어놓는다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-1.png)
+![공정 2-1: 재료를 늘어놓는다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-1.png)
 
 ### 2-2. 태그를 계산한다 `[직접 조작]`
 
-![공정 2-2: 태그를 계산한다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-2.png)
+![공정 2-2: 태그를 계산한다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-2.png)
 
 ## Part B. 길이 확장 공격
 
@@ -39,17 +39,17 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 
 ### 2-3. 위조할 메시지를 조립한다 `[공격자 역할]`
 
-![공정 2-3: 위조할 메시지를 조립한다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-3.png)
+![공정 2-3: 위조할 메시지를 조립한다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-3.png)
 
 > **왜:** 옛 길이 블록 `03`이 메시지 한가운데에 끼어든다. 실제 SHA-256 길이 확장에서도 옛 패딩이 그대로 끼어든다.
 
 ### 2-4. T에서 이어 달린다 `[공격자 역할]`
 
-![공정 2-4: T에서 이어 달린다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-4.png)
+![공정 2-4: T에서 이어 달린다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-4.png)
 
 ### 2-5. 서버가 속는지 확인한다 `[공격자 역할]`
 
-![공정 2-5: 서버가 속는지 확인한다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-5.png)
+![공정 2-5: 서버가 속는지 확인한다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-5.png)
 
 > **왜:** 머클-담고르 해시의 출력은 내부 상태 그 자체다. 태그를 알면 해시 계산을 **이어서** 할 수 있다. `SHA-256(키 ‖ 메시지)`가 깨지는 이유다.
 
@@ -59,27 +59,27 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 
 ### 2-6. 키를 두 개로 만든다 `[방어 확인]`
 
-![공정 2-6: 키를 두 개로 만든다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-6.png)
+![공정 2-6: 키를 두 개로 만든다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-6.png)
 
 ### 2-7. 안쪽 해시를 계산한다 `[방어 확인]`
 
-![공정 2-7: 안쪽 해시를 계산한다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-7.png)
+![공정 2-7: 안쪽 해시를 계산한다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-7.png)
 
 ### 2-8. 바깥 해시를 계산한다 `[방어 확인]`
 
-![공정 2-8: 바깥 해시를 계산한다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-8.png)
+![공정 2-8: 바깥 해시를 계산한다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-8.png)
 
 > **왜:** HMAC(K, M) = H((K⊕5C) ‖ H((K⊕36) ‖ M)). 바깥 해시가 안쪽 해시의 내부 상태를 덮어 감춘다.
 
 ### 2-9. 같은 공격을 다시 해 본다 `[방어 확인]`
 
-![공정 2-9: 같은 공격을 다시 해 본다](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-9.png)
+![공정 2-9: 같은 공격을 다시 해 본다](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-9.png)
 
 > **왜:** 공격자가 이어 달린 것은 바깥 해시다. 바깥 해시의 입력은 메시지가 아니라 (바깥 키, 안쪽 해시)이므로, 거기에 글자를 덧붙여도 다른 메시지의 태그가 되지 않는다.
 
 ### 2-10. MAC이 막는 것과 못 막는 것 `[확인 문제]`
 
-![공정 2-10: MAC이 막는 것과 못 막는 것](https://raw.githubusercontent.com/JimProKing/02_hmac_and_mac/main/img/step_2-10.png)
+![공정 2-10: MAC이 막는 것과 못 막는 것](https://raw.githubusercontent.com/JimProKing/hmac_and_mac_study/main/img/step_2-10.png)
 
 > **왜:** 재전송은 MAC이 못 막는다. 메시지 안에 카운터나 시각을 넣어야 한다(DAY 03의 확인 문제).
 
@@ -211,4 +211,4 @@ TH8은 01 모듈에서 만든 장난감 해시다. 01을 하지 않았어도 아
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/H8Abzva6B45Vit1BWG2baB)
-- 실습지와 설명서 원본: https://github.com/JimProKing/02_hmac_and_mac
+- 실습지와 설명서 원본: https://github.com/JimProKing/hmac_and_mac_study
